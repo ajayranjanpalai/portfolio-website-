@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajay Ranjan Palai, Data Analyst</title>
+<meta name="claude:search" content="Portfolio website of Ajay Ranjan Palai, a data analyst and BCA student. It shows skills, filterable project cards with GitHub links, education, internship and contact details, with an animated dot chart and smooth GSAP motion.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#14213d;--mute:#56607a;--line:#d8dee3;--blue:#2541b2;--sun:#f2a900;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a30;--card:#17233f;--ink:#eef1f8;--mute:#aab4cc;--line:#2c3a5c;--blue:#93a9ff;--on:#101a30;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a30;--card:#17233f;--ink:#eef1f8;--mute:#aab4cc;--line:#2c3a5c;--blue:#93a9ff;--on:#101a30;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(2.8rem,8vw,6.2rem)}h2{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:28px}h3{font-size:1.3rem}
+a{color:inherit}.wrap{width:min(1140px,92%);margin:auto}section{padding:clamp(56px,9vw,110px) 0}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--bg);z-index:30}
+nav div{display:flex;gap:22px;overflow-x:auto;padding:14px 0;white-space:nowrap}nav a{text-decoration:none;font-weight:600}nav a:first-child{margin-right:auto}nav a:hover{color:var(--blue)}
+#bar{height:3px;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p{color:var(--mute);max-width:52ch;margin:22px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font:600 .95rem 'Instrument Sans',sans-serif;padding:11px 22px;border:2px solid var(--ink);border-radius:40px;background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover,.btn.on{background:var(--ink);color:var(--bg)}.btn.fill{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+canvas{width:100%;aspect-ratio:1;display:block;margin-bottom:12px}
+.tape{overflow:hidden;background:var(--ink);color:var(--bg);padding:14px 0;transform:rotate(-1.2deg) scale(1.02)}
+#tape{display:flex;width:max-content;font:800 1.5rem 'Bricolage Grotesque',sans-serif}#tape span{padding:0 22px;white-space:nowrap}#tape span:after{content:"●";color:var(--sun);font-size:.6em;margin-left:44px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}.about>p{font-size:clamp(1.2rem,2.4vw,1.7rem);line-height:1.45}
+dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:11px 0}dt{color:var(--mute)}dd{text-align:right;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.chip{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:8px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px;margin-top:26px;grid-auto-flow:dense}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:4px 22px 4px 4px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.web{border-top-color:var(--sun)}.card.soft{border-top-color:var(--ink)}
+.card.big{background:var(--ink);color:var(--bg)}.card.big small{color:inherit}.card.big .btn{color:var(--bg);border-color:var(--bg)}.card.big .btn:hover{background:var(--bg);color:var(--ink)}
+@media(min-width:720px){.card.big{grid-column:span 2}}
+small{color:var(--mute);font-size:.88rem}.card .row{margin-top:auto}.card .btn{padding:6px 15px;font-size:.85rem}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}.more p{overflow:hidden;visibility:hidden;transition:visibility .45s}.open .more{grid-template-rows:1fr}.open .more p{visibility:visible}
+.time{position:relative;padding-left:34px}.time:before,#line{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}#line{background:var(--blue);transform-origin:top}
+.step{position:relative;padding-bottom:36px}.step:before{content:"";position:absolute;left:-34px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--sun)}
+.contact{background:var(--blue);color:var(--on)}.contact .btn{color:var(--on);border-color:var(--on)}.contact .btn:hover{background:var(--on);color:var(--blue)}.contact p{margin-bottom:26px;max-width:50ch}
+footer{padding:26px 0;color:var(--mute)}
+@media(max-width:800px){.hero,.about{grid-template-columns:1fr}canvas{max-width:420px;margin-inline:auto}nav a:first-child{display:none}}
+</style></head><body>
+<nav><div class="wrap"><a href="#home">Ajay Ranjan Palai</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div><div id="bar"></div></nav>
+
+<section id="home"><div class="wrap hero">
+<div class="intro"><h1>Ajay Ranjan Palai</h1><p>I’m a data analyst who cleans messy data, finds the pattern and builds dashboards people can act on. I also build the web apps around them.</p>
+<div class="row"><a class="btn fill" href="#work">See my projects</a><a class="btn" href="#contact">Contact me</a></div></div>
+<div><canvas id="dots" role="img" aria-label="Animated dots forming initials, a bar chart or a scatter plot"></canvas>
+<div class="row" id="shapes"><button class="btn on" data-s="name">Initials</button><button class="btn" data-s="bars">Bar chart</button><button class="btn" data-s="scatter">Scatter plot</button></div></div>
+</div></section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section id="about"><div class="wrap"><h2>About me</h2><div class="about">
+<p class="pop">BCA student, class of 2027, with internship experience in data analytics. I enjoy turning raw records into clear answers with SQL, Excel, Python, Power BI and Tableau.</p>
+<dl class="pop"><div><dt>Role</dt><dd>Data analyst</dd></div><div><dt>Based in</dt><dd>Bhubaneswar, Odisha</dd></div><div><dt>Studying</dt><dd>BCA, 2024 to 2027</dd></div><div><dt>Languages</dt><dd>Odia, English, Hindi</dd></div></dl>
+</div></div></section>
+
+<section id="skills"><div class="wrap"><h2>What I work with</h2><div class="row" id="tabs"></div><div class="chips" id="chips"></div></div></section>
+
+<section id="work"><div class="wrap"><h2>Things I’ve built</h2><div class="row" id="filters"></div><div class="grid" id="grid"></div></div></section>
+
+<section id="journey"><div class="wrap"><h2>My journey</h2><div class="time"><div id="line"></div>
+<div class="step"><h3>Data analytics intern, Codec Technologies</h3><small>May to July 2026, AICTE and ICAC approved</small><p>Cleaned business data with Python, SQL and Excel, explored trends and validated quality across sources.</p></div>
+<div class="step"><h3>Data analytics job simulation, Deloitte Australia on Forage</h3><small>July 2026</small><p>Built Tableau dashboards on telemetry downtime and calculated pay equity metrics in Excel.</p></div>
+<div class="step"><h3>Website development internship, TimesPro</h3><small>Times of India Group</small><p>Completed a front-end project in HTML, CSS and JavaScript.</p></div>
+<div class="step"><h3>Bachelor of Computer Applications</h3><small>2024 to 2027</small><p>Centurion University of Technology and Management, Bhubaneswar.</p></div>
+<div class="step"><h3>Higher secondary (12th)</h3><small>2022 to 2024</small><p>Stewart Science College, Cuttack.</p></div>
+<div class="step"><h3>Secondary (10th)</h3><small>2021 to 2022</small><p>Baba Balunkeswar High School, Biswali Bhutamundai.</p></div>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="wrap"><h2>Let’s talk data</h2><p>I’m looking for an entry-level data analyst role. Write to me or look through my code.</p>
+<div class="row"><a class="btn" href="mailto:palaiajayranjan@gmail.com">Email me</a><button class="btn" id="copy">Copy email</button><a class="btn" href="tel:+917847808553">+91 78478 08553</a><a class="btn" href="https://github.com/ajayranjanpalai" target="_blank" rel="noopener">GitHub</a><a class="btn" id="li" hidden target="_blank" rel="noopener">LinkedIn</a></div></div></section>
+<footer><div class="wrap">Ajay Ranjan Palai, 2026</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const LINKEDIN=''; // paste your LinkedIn profile URL between the quotes
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const move=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!!window.gsap;
+if(LINKEDIN){$('#li').href=LINKEDIN;$('#li').hidden=false}
+
+const skills={'Analysis and BI':'SQL (PostgreSQL),Microsoft Excel,Power BI,Tableau,Data cleaning,EDA,Statistics,KPI reporting','Python and ML':'Python,Pandas,NumPy,Matplotlib,Seaborn,Plotly,Scikit-learn,XGBoost,LightGBM,SARIMAX,Prophet,LSTM','Web and apps':'HTML,CSS,JavaScript,Flask,Dash,Streamlit,REST APIs,Java (basic),Spring Boot','Data and tools':'MySQL,SQLite,Supabase,SQLAlchemy,Docker,Vercel,Gunicorn,OOP'};
+function tabs(box,names,fn){names.forEach((n,i)=>{const b=document.createElement('button');b.className='btn'+(i?'':' on');b.textContent=n;b.onclick=()=>{[...box.children].forEach(x=>x.classList.toggle('on',x==b));fn(n)};box.append(b)});fn(names[0])}
+tabs($('#tabs'),Object.keys(skills),n=>{$('#chips').innerHTML=skills[n].split(',').map(s=>`<span class="chip">${s}</span>`).join('');if(move)gsap.from('.chip',{y:18,opacity:0,stagger:.03})});
+$('#tape').innerHTML='SQL,Python,Power BI,Tableau,Excel,Machine learning,Dashboards'.split(',').map(s=>`<span>${s}</span>`).join('').repeat(2);
+
+// title|type|tools|repo|summary|featured
+const P=`Blinkit Grocery Sales Dashboard|d|Tableau, Excel|Blinkit-Grocery-Sales-Dashboard|Sales performance by category, outlet, location and establishment year, with KPI cards and product rankings.|1
+Customer Churn Prediction|d|Python, Scikit-learn, XGBoost, LightGBM, Streamlit|customer-churn-prediction|Compares classification models and ships a Streamlit app with risk gauges, what-if tests and batch CSV predictions.|1
+Sales Forecasting|d|SARIMAX, Prophet, LSTM, XGBoost, Streamlit|Sales-Forecasting|E-commerce forecasts with confidence intervals, category predictions and model comparison.|1
+Customer Churn Dashboard|d|Dash, Plotly, Pandas, Flask|customer-churn-dashboard|Bank churn by demographics, credit profile, region and balance at risk.
+Sales Revenue Analysis|d|Dash, Pandas, Plotly, SQLite|Sales-Revenue-Analysis-Dashboard|Takes CSV, Excel or SQLite input, with date and region filters, trends and exports.
+Relu Data Explorer|d|Flask, Supabase, Vercel|relu-data-explorer|Searchable APIs over Disney Cruise and ingredient supplier data, with CSV fallback.
+CineAI|w|Flask, JavaScript, TF-IDF, KNN, TMDb|cineai|Movie recommendations with sign-in, wishlists, trailers and profiles.|1
+Trader Discipline OS|w|Flask, SQLAlchemy, PostgreSQL, SQLite|trader-discipline-os|Trading journal with position tracking, risk limits, profit and loss and behaviour insights.
+Real Estate Management|w|Python, JavaScript, PostgreSQL, MySQL|realstate|Property listings, filters, bookings, user profiles and market analytics.
+Portfolio Website|w|HTML, CSS|portfolio-website-|A responsive personal site with semantic HTML and custom CSS.
+Flipkart Homepage Clone|w|HTML, CSS|flipkart|A responsive practice clone of the Flipkart homepage.
+Expense Tracker|s|Java, Spring Boot, Swing, MySQL, Docker|ExpenseTracker|REST services and a desktop interface for expenses, budgets and spending limits.
+Bank Management System|s|Python, Streamlit, JSON|bank-management-system|Account creation, deposits, withdrawals and deletion, built with OOP.
+GitHub Profile|s|Markdown|ajayranjanpalai|My profile README with skills, projects and links.`.split('\n').map(l=>l.split('|'));
+const K={'All':'','Data and ML':'d','Web':'w','Software':'s'};
+tabs($('#filters'),Object.keys(K),n=>{
+$('#grid').innerHTML=P.filter(p=>!K[n]||p[1]==K[n]).map(p=>`<article class="card ${p[1]=='w'?'web':p[1]=='s'?'soft':''} ${p[5]?'big':''}"><h3>${p[0]}</h3><small>${p[2]}</small><div class="more"><p>${p[4]}</p></div><div class="row"><button class="btn" aria-expanded="false">Details</button><a class="btn" href="https://github.com/ajayranjanpalai/${p[3]}" target="_blank" rel="noopener">View code</a></div></article>`).join('');
+if(move)gsap.from('.card',{y:40,opacity:0,stagger:.05,duration:.6,ease:'power3.out',clearProps:'all',onComplete:()=>window.ScrollTrigger&&ScrollTrigger.refresh()})});
+$('#grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.closest('.card').classList.toggle('open');b.textContent=o?'Hide details':'Details';b.setAttribute('aria-expanded',o)};
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('palaiajayranjan@gmail.com');b.textContent='Email copied'}catch{b.textContent='palaiajayranjan@gmail.com'}};
+
+const c=$('#dots'),x=c.getContext('2d'),N=420,D=Array.from({length:N},()=>({x:Math.random()*600,y:Math.random()*600}));c.width=c.height=600;
+function draw(){const s=getComputedStyle(document.documentElement);x.clearRect(0,0,600,600);D.forEach((d,i)=>{x.fillStyle=s.getPropertyValue(i%7?'--blue':'--sun');x.beginPath();x.arc(d.x,d.y,6,0,7);x.fill()})}
+function target(s){if(s=='name'){const o=document.createElement('canvas');o.width=o.height=600;const g=o.getContext('2d');g.font='900 350px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('AJ',300,310);const a=g.getImageData(0,0,600,600).data,pts=[];for(let y=0;y<600;y+=14)for(let X=0;X<600;X+=14)if(a[(y*600+X)*4+3]>128)pts.push({x:X,y});return D.map((_,i)=>pts[i%pts.length])}
+if(s=='bars'){const h=[12,18,15,25,22,33],pts=[];h.forEach((n,b)=>{for(let r=0;r<n;r++)for(let k=0;k<4;k++)if(pts.length<N)pts.push({x:40+b*92+k*18,y:570-r*16})});return D.map((_,i)=>pts[i%pts.length])}
+return D.map(()=>{const v=Math.random();return{x:40+v*520,y:560-v*480+(Math.random()-.5)*130}})}
+let shape='name';
+function show(s){shape=s;const t=target(s);if(!move){D.forEach((d,i)=>Object.assign(d,t[i]));draw();return}D.forEach((d,i)=>gsap.to(d,{x:t[i].x,y:t[i].y,duration:1.3,delay:i*.0012,ease:'power3.inOut',overwrite:true}))}
+$('#shapes').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#shapes .btn').forEach(a=>a.classList.toggle('on',a==b));show(b.dataset.s)};
+show('name');if(move)gsap.ticker.add(draw);
+matchMedia('(prefers-color-scheme:dark)').onchange=draw;
+
+if(move){gsap.registerPlugin(ScrollTrigger);
+gsap.from('.intro>*',{y:50,opacity:0,stagger:.12,duration:1,ease:'power4.out'});
+gsap.to('#tape',{xPercent:-50,duration:24,ease:'none',repeat:-1});
+gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+$$('h2,.pop').forEach(el=>gsap.from(el,{x:-40,opacity:0,duration:.8,scrollTrigger:{trigger:el,start:'top 88%'}}));
+gsap.from('#line',{scaleY:0,ease:'none',scrollTrigger:{trigger:'.time',start:'top 75%',end:'bottom 70%',scrub:true}});
+$$('.step').forEach(el=>gsap.from(el,{x:30,opacity:0,scrollTrigger:{trigger:el,start:'top 90%'}}));
+if(matchMedia('(hover:hover)').matches)$$('.hero .btn,.contact .btn').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.x-r.width/2)*.2,y:(e.clientY-r.y-r.height/2)*.3})};b.onmouseleave=()=>gsap.to(b,{x:0,y:0,ease:'elastic.out(1,.4)'})})}
+</script></body></html>
